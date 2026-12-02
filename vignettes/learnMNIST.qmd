@@ -7,7 +7,7 @@ library(dslabs)
 if (!exists("allm")) allm = read_mnist()
 str(allm)
 library(irlba)
-pca = prcomp_irlba(allm$train$images*1.0, 5)
+pca = prcomp_irlba(allm$train$images*1.0, 20) # increase the number of PCs
 pairs(pca$x[,1:5], pch=".", col=factor(allm$train$labels))
 library(cluster)
 cl1 = kmeans(pca$x, 10)
